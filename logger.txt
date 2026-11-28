@@ -34,3 +34,9 @@ Method : POST | url : /api/v1/events | Time : 1795896760787
 Method : POST | url : /api/v1/events | Time : 1795897768239
 
 Method : POST | url : /api/v1/events | Time : 1795897907048
+
+Method : GET | url : / | Time : 1795899053837
+
+Method : GET | url : /api/v1/auth/users | Time : 1795899060351
+
+Method : GET | url : /favicon.ico | Time : 1795899061544
