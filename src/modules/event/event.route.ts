@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { evenController } from "./event.controller";
+import { eventController } from "./event.controller";
 
 const router = Router()
 
-router.post("/", evenController.createEvent)
+router.post("/", eventController.createEvent)
 
 export const eventRoute = router 
