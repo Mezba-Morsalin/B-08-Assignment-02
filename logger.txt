@@ -26,3 +26,5 @@ Method : GET | url : /api/v1/auth/users | Time : 1795870302589
 Method : GET | url : /favicon.ico | Time : 1795870302997
 
 Method : POST | url : /api/v1/auth/login | Time : 1795872445865
+
+Method : POST | url : /api/v1/auth/login | Time : 1795894863461
