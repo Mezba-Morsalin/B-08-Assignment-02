@@ -126,3 +126,9 @@ Method : GET | url : /api/v1/events | Time : 1795952608675
 Method : POST | url : /api/v1/events | Time : 1795952784071
 
 Method : GET | url : /api/v1/events | Time : 1795952792244
+
+Method : GET | url : /api/v1/events/1 | Time : 1795954458810
+
+Method : GET | url : /api/v1/events/1 | Time : 1795954461275
+
+Method : GET | url : /api/v1/events/2 | Time : 1795954490502

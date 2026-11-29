@@ -53,7 +53,13 @@ const getEvent = async (req: Request, res: Response) => {
 const getSingleEvent = async (req: Request, res: Response) => {
     try {
         const {id} = req.params
-        const result = await eventServices.getEventFromDB(req.query.search as string);
+        const result = await eventServices.getSingleEventFromDB(id as string);
+
+            if (!result) {
+        throw Object.assign(new Error("Event not found"), {
+            status: 404
+        });
+    }
 
         sendResponse(res, {
             status: 200,
