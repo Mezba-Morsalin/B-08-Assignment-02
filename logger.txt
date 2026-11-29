@@ -134,3 +134,29 @@ Method : GET | url : /api/v1/events/1 | Time : 1795954461275
 Method : GET | url : /api/v1/events/2 | Time : 1795954490502
 
 Method : GET | url : /api/v1/events/2 | Time : 1795955113973
+
+Method : POST | url : /api/v1/auth/login | Time : 1795973728525
+
+Method : POST | url : /api/v1/events | Time : 1795973756706
+
+Method : POST | url : /api/v1/events | Time : 1795973780114
+
+Method : PATCH | url : /api/v1/events | Time : 1795973842878
+
+Method : GET | url : / | Time : 1795973887515
+
+Method : GET | url : /api/v1/events | Time : 1795973889427
+
+Method : GET | url : /favicon.ico | Time : 1795973889931
+
+Method : PATCH | url : /api/v1/events/3 | Time : 1795973897478
+
+Method : PATCH | url : /api/v1/events/3 | Time : 1795973969507
+
+Method : PATCH | url : /api/v1/events/3 | Time : 1795974060882
+
+Method : GET | url : /api/v1/events | Time : 1795974074601
+
+Method : PATCH | url : /api/v1/events/2 | Time : 1795974272665
+
+Method : GET | url : /api/v1/events | Time : 1795974281947

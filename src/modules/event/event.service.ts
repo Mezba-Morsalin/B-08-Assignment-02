@@ -39,8 +39,72 @@ const getSingleEventFromDB = async (id : string) => {
     return result.rows[0]
 }
 
+const updateEventIntoDB = async (payload : Partial<IEvent>, id : string, organizerId : number) => {
+    const {title, description, category, date, location, total_seats, price} = payload
+    
+    const eventResult = await pool.query(`
+        SELECT * FROM events WHERE id=$1
+        `,[id]
+    )
+
+    const event = eventResult.rows[0]
+
+    if (!event) {
+        throw Object.assign(new Error("Event not found"), {
+            status: 404
+        });
+    }
+
+    if (event.organizer_id !== organizerId) {
+        throw Object.assign(new Error("You are not the owner of this event"), {
+            status: 403
+    });
+}
+
+    let availableSeats = null;
+
+    if(total_seats !== undefined) {
+        const soldTickets = await pool.query(`
+            SELECT COALESCE(SUM(tickets_booked), 0) AS sold
+            FROM bookings
+            WHERE event_id = $1 AND status = 'confirmed'
+        `, [id])
+
+        const sold = Number(soldTickets.rows[0].sold)
+
+        if (total_seats < sold) {
+            throw Object.assign(new Error("Total seats cannot be less than sold tickets"), {
+                status: 400
+            });
+        }
+
+        availableSeats = total_seats - sold
+    }
+
+    const result = await pool.query(`
+        UPDATE events
+        SET
+        title = COALESCE($1, title),
+        description = COALESCE($2, description),
+        category = COALESCE($3, category),
+        date = COALESCE($4, date),
+        location = COALESCE($5, location),
+        total_seats = COALESCE($6, total_seats),
+        available_seats = COALESCE($7, available_seats),
+        price = COALESCE($8, price),
+        updated_at = NOW()
+
+        WHERE id = $9
+        RETURNING *
+
+        `,[title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, availableSeats, price ?? null, id])
+
+        return result.rows[0]
+}
+
 export const eventServices = {
     createEventIntoDB,
     getEventFromDB,
-    getSingleEventFromDB
+    getSingleEventFromDB,
+    updateEventIntoDB
 }

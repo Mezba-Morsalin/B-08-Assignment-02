@@ -77,8 +77,37 @@ const getSingleEvent = async (req: Request, res: Response) => {
     }
 };
 
+const updateEvent = async (req: Request, res: Response) => {
+    try {
+        if (!req.user) {
+            throw Object.assign(new Error("Unauthorized"), {
+                status: 401
+            });
+        }
+
+        const {id} = req.params
+        const organizerId = req.user.id
+
+        const result = await eventServices.updateEventIntoDB(req.body, id as string, organizerId)
+
+        sendResponse(res, {
+            status: 200,
+            success: true,
+            message: "Event updated successfully",
+            data: result
+        });
+    } catch (error :any) {
+        sendResponse(res, {
+            status: error.status || 500,
+            success: false,
+            message: error.message || "Something went wrong"
+        });
+    }
+}
+
 export const eventController = {
     createEvent,
     getEvent,
-    getSingleEvent
+    getSingleEvent,
+    updateEvent
 }

@@ -51,7 +51,7 @@ const loginUserIntoDB = async (payload : Pick<IUser, "email" | "password">) => {
     jwtPayload,
     config.jwt_secret,
     {
-        expiresIn: "15m"
+        expiresIn: "1h"
     }
 );
 
