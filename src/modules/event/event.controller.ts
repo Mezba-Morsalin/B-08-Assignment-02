@@ -64,7 +64,7 @@ const getSingleEvent = async (req: Request, res: Response) => {
         sendResponse(res, {
             status: 200,
             success: true,
-            message: "Events retrieved successfully",
+            message: "Event retrieved successfully",
             data: result
         });
 
