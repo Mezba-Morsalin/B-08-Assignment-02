@@ -1,3 +1,4 @@
+import type { Request, Response } from "express";
 import { pool } from "../../db";
 import type { IEvent } from "./event.interface";
 
@@ -12,6 +13,17 @@ const createEventIntoDB = async (payload : IEvent, organizerId: number) => {
         return result
 }
 
+const getEventFromDB = async (search?: string) => {
+    const result = await pool.query(`
+        SELECT * FROM events
+        WHERE title ILIKE $1 OR description ILIKE $1
+        ORDER BY created_at DESC
+    `, [`%${search || ""}%`]);
+
+    return result.rows;
+};
+
 export const eventServices = {
-    createEventIntoDB
+    createEventIntoDB,
+    getEventFromDB
 }

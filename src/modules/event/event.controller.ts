@@ -2,26 +2,77 @@ import type { Request, Response } from "express";
 import { eventServices } from "./event.service";
 import sendResponse from "../../utils/sendResponse";
 
-const createEvent = async (req : Request, res : Response) => {
+const createEvent = async (req: Request, res: Response) => {
     try {
-        const organizerId = 1;
+        if (!req.user) {
+            throw Object.assign(new Error("Unauthorized"), {
+                status: 401
+            });
+        }
+
+        const organizerId = req.user.id;
 
         const result = await eventServices.createEventIntoDB(req.body, organizerId);
+
         sendResponse(res, {
-            status : 201,
-            success : true,
-            message : "Event created successfully",
-            data : result.rows[0]
-        })
-    } catch (error : any) {
+            status: 201,
+            success: true,
+            message: "Event created successfully",
+            data: result.rows[0]
+        });
+
+    } catch (error: any) {
         sendResponse(res, {
-            status : error.status || 500,
-            success : false,
-            message : error.message || "Something went wrong"
-        })
+            status: error.status || 500,
+            success: false,
+            message: error.message || "Something went wrong"
+        });
     }
-}
+};
+
+const getEvent = async (req: Request, res: Response) => {
+    try {
+        const result = await eventServices.getEventFromDB(req.query.search as string);
+
+        sendResponse(res, {
+            status: 200,
+            success: true,
+            message: "Events retrieved successfully",
+            data: result
+        });
+
+    } catch (error: any) {
+        sendResponse(res, {
+            status: error.status || 500,
+            success: false,
+            message: error.message || "Something went wrong"
+        });
+    }
+};
+
+const getSingleEvent = async (req: Request, res: Response) => {
+    try {
+        const {id} = req.params
+        const result = await eventServices.getEventFromDB(req.query.search as string);
+
+        sendResponse(res, {
+            status: 200,
+            success: true,
+            message: "Events retrieved successfully",
+            data: result
+        });
+
+    } catch (error: any) {
+        sendResponse(res, {
+            status: error.status || 500,
+            success: false,
+            message: error.message || "Something went wrong"
+        });
+    }
+};
 
 export const eventController = {
-    createEvent
+    createEvent,
+    getEvent,
+    getSingleEvent
 }
