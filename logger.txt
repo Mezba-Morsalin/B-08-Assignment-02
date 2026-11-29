@@ -46,3 +46,7 @@ Method : POST | url : /api/v1/auth/login | Time : 1795945071622
 Method : POST | url : /api/v1/auth/refresh-token | Time : 1795945699554
 
 Method : POST | url : /api/v1/auth/refresh-token | Time : 1795945818050
+
+Method : POST | url : /api/v1/events | Time : 1795946105132
+
+Method : POST | url : /api/v1/events | Time : 1795946140224
