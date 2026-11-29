@@ -39,6 +39,29 @@ const loginUser = async (req :Request, res : Response) => {
     }
 }
 
+
+const refreshToken = async (req: Request, res: Response) => {
+    try {
+        const result = await authServices.generateAccessToken(
+            req.body.refreshToken
+        );
+
+        sendResponse(res, {
+            status: 200,
+            success: true,
+            message: "Access Token Generated Successfully",
+            data: result
+        });
+
+    } catch (error: any) {
+        sendResponse(res, {
+            status: error.status || 500,
+            success: false,
+            message: error.message || "Something went wrong"
+        });
+    }
+};
+
 const getUser = async (req : Request, res : Response) => {
 
     try {
@@ -70,5 +93,6 @@ const getUser = async (req : Request, res : Response) => {
 export const authController = {
     createUser,
     loginUser,
-    getUser
+    getUser,
+    refreshToken
 }
