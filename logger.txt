@@ -240,3 +240,23 @@ Method : DELETE | url : /api/v1/events/2 | Time : 1796070893348
 Method : DELETE | url : /api/v1/events/2 | Time : 1796070897330
 
 Method : POST | url : /api/v1/events | Time : 1796070913972
+
+Method : POST | url : /api/v1/bookings | Time : 1796071132606
+
+Method : POST | url : /api/v1/bookings | Time : 1796071135491
+
+Method : POST | url : /api/v1/bookings | Time : 1796071148428
+
+Method : POST | url : /api/v1/bookings | Time : 1796071155680
+
+Method : POST | url : /api/v1/bookings | Time : 1796071530724
+
+Method : POST | url : /api/v1/bookings | Time : 1796071532787
+
+Method : POST | url : /api/v1/bookings | Time : 1796071542812
+
+Method : POST | url : /api/v1/auth/login | Time : 1796071557673
+
+Method : POST | url : /api/v1/bookings | Time : 1796071576285
+
+Method : GET | url : /api/v1/bookings | Time : 1796071826526

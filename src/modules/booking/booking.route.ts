@@ -5,6 +5,7 @@ import { roles } from "../../types";
 
 const router = Router()
 
-router.post("/",auth(roles.organizer, roles.attendee), bookingController.createEvent)
+router.post("/",auth(roles.organizer, roles.attendee), bookingController.createBooking)
+router.get("/",auth(roles.organizer, roles.attendee), bookingController.getBookings)
 
 export const bookingRoute = router
