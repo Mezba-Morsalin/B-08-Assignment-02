@@ -166,3 +166,29 @@ Method : GET | url : / | Time : 1796041705502
 Method : GET | url : /api/v1/events | Time : 1796041707493
 
 Method : GET | url : /favicon.ico | Time : 1796041708714
+
+Method : POST | url : /api/v1/bookings | Time : 1796047284482
+
+Method : POST | url : /api/v1/auth/login | Time : 1796047312331
+
+Method : POST | url : /api/v1/bookings | Time : 1796047328887
+
+Method : POST | url : /api/v1/bookings | Time : 1796047394840
+
+Method : POST | url : /api/v1/auth/login | Time : 1796047491797
+
+Method : POST | url : /api/v1/auth/signup | Time : 1796047556354
+
+Method : POST | url : /api/v1/auth/login | Time : 1796047569503
+
+Method : POST | url : /api/v1/bookings | Time : 1796047587188
+
+Method : POST | url : /api/v1/bookings | Time : 1796047589576
+
+Method : POST | url : /api/v1/bookings | Time : 1796047654460
+
+Method : POST | url : /api/v1/bookings | Time : 1796047656288
+
+Method : POST | url : /api/v1/bookings | Time : 1796047657476
+
+Method : POST | url : /api/v1/bookings | Time : 1796047778053

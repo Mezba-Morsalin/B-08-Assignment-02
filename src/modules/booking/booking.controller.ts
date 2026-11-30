@@ -4,13 +4,15 @@ import sendResponse from "../../utils/sendResponse";
 
 const createEvent = async (req : Request, res : Response) => {
     try {
-        const result = ""
+        const userId = req.user?.id as number
+
+        const result = await bookingService.createBookingIntoDB(req.body, userId)
 
         sendResponse(res, {
             status: 201,
             success: true,
-            message: "Event created successfully",
-            data: result
+            message: "Tickets booked successfully",
+            data: result.rows[0]
         });
     } catch (error : any) {
        sendResponse(res, {
