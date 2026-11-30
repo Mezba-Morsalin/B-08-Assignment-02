@@ -160,3 +160,9 @@ Method : GET | url : /api/v1/events | Time : 1795974074601
 Method : PATCH | url : /api/v1/events/2 | Time : 1795974272665
 
 Method : GET | url : /api/v1/events | Time : 1795974281947
+
+Method : GET | url : / | Time : 1796041705502
+
+Method : GET | url : /api/v1/events | Time : 1796041707493
+
+Method : GET | url : /favicon.ico | Time : 1796041708714
