@@ -102,9 +102,66 @@ const updateEventIntoDB = async (payload : Partial<IEvent>, id : string, organiz
         return result.rows[0]
 }
 
+const deleteEventFromDB = async (id : string, userId : number) => {
+    const client = await pool.connect()
+    
+    try {
+        await client.query("BEGIN")
+
+        const eventResult = await client.query(`
+            SELECT * FROM events
+            WHERE id=$1
+            FOR UPDATE
+            `, [id])
+
+        if (eventResult.rows.length === 0) {
+            throw Object.assign(new Error("Event not found"), {
+                status : 404
+            });
+        }
+
+        const event = eventResult.rows[0]
+
+        if(Number(event.organizer_id) !== userId) {
+            throw Object.assign(new Error("You are not the owner of this event"), {
+                status : 403
+            })
+        }
+
+        const bookingResult = await client.query(`
+            SELECT * FROM bookings
+            WHERE event_id=$1
+            AND status = 'confirmed'
+            `,[id])
+
+        if (bookingResult.rows.length > 0) {
+            throw Object.assign(new Error("Cannot delete event with confirmed bookings"), {
+                status : 400
+            })
+        }
+
+        const result = await client.query(`
+            DELETE FROM events
+            WHERE id=$1
+            RETURNING *
+            `,[id])
+
+        await client.query("COMMIT")
+
+        return result
+    } catch (error) {
+        await client.query("ROLLBACK")
+        throw error
+    }
+    finally {
+        client.release()
+    }
+}
+
 export const eventServices = {
     createEventIntoDB,
     getEventFromDB,
     getSingleEventFromDB,
-    updateEventIntoDB
+    updateEventIntoDB,
+    deleteEventFromDB
 }

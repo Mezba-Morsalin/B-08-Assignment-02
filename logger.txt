@@ -192,3 +192,51 @@ Method : POST | url : /api/v1/bookings | Time : 1796047656288
 Method : POST | url : /api/v1/bookings | Time : 1796047657476
 
 Method : POST | url : /api/v1/bookings | Time : 1796047778053
+
+Method : GET | url : /api/v1/bookings | Time : 1796047914769
+
+Method : POST | url : /api/v1/auth/signup | Time : 1796066742971
+
+Method : POST | url : /api/v1/auth/login | Time : 1796066760134
+
+Method : POST | url : /api/v1/events | Time : 1796066869117
+
+Method : POST | url : /api/v1/events | Time : 1796066885792
+
+Method : PATCH | url : /api/v1/events/2 | Time : 1796066909606
+
+Method : PATCH | url : /api/v1/events/2 | Time : 1796066924184
+
+Method : PATCH | url : /api/v1/events/1 | Time : 1796066938453
+
+Method : POST | url : /api/v1/bookings | Time : 1796067069903
+
+Method : POST | url : /api/v1/bookings | Time : 1796067081987
+
+Method : POST | url : /api/v1/auth/signup | Time : 1796067143944
+
+Method : POST | url : /api/v1/auth/login | Time : 1796067164378
+
+Method : POST | url : /api/v1/bookings | Time : 1796067184395
+
+Method : POST | url : /api/v1/auth/signup | Time : 1796067735179
+
+Method : POST | url : /api/v1/auth/login | Time : 1796067778364
+
+Method : POST | url : /api/v1/events | Time : 1796067817848
+
+Method : GET | url : /api/v1/events | Time : 1796070529721
+
+Method : DELETE | url : /api/v1/events | Time : 1796070631369
+
+Method : DELETE | url : /api/v1/events/2 | Time : 1796070636864
+
+Method : DELETE | url : /api/v1/events/2 | Time : 1796070648271
+
+Method : DELETE | url : /api/v1/events/2 | Time : 1796070718065
+
+Method : DELETE | url : /api/v1/events/2 | Time : 1796070893348
+
+Method : DELETE | url : /api/v1/events/2 | Time : 1796070897330
+
+Method : POST | url : /api/v1/events | Time : 1796070913972
