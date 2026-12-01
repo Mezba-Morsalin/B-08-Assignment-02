@@ -94,7 +94,107 @@ const getBookingsFromDB = async(userId : number) => {
     return result;
 }
 
+
+const cancelBookingFromDB = async (id: string, userId: number) => {
+
+    const bookingId = Number(id);
+
+    if (!Number.isInteger(bookingId) || bookingId <= 0) {
+        throw Object.assign(new Error("Invalid booking id"), {
+            status: 400
+        });
+    }
+
+    const client = await pool.connect();
+
+    try {
+
+        await client.query("BEGIN");
+
+        // Find booking
+        const bookingResult = await client.query(`
+            SELECT * FROM bookings
+            WHERE id=$1
+            FOR UPDATE
+        `, [bookingId]);
+
+        if (bookingResult.rows.length === 0) {
+            throw Object.assign(new Error("Booking not found"), {
+                status: 404
+            });
+        }
+
+        const booking = bookingResult.rows[0];
+
+        // Check booking owner
+        if (Number(booking.attendee_id) !== Number(userId)) {
+            throw Object.assign(new Error("You are not allowed to cancel this booking"), {
+                status: 403
+            });
+        }
+
+        // Check booking status
+        if (booking.status === "cancelled") {
+            throw Object.assign(new Error("Booking is already cancelled"), {
+                status: 409
+            });
+        }
+
+        // Find event
+        const eventResult = await client.query(`
+            SELECT * FROM events
+            WHERE id=$1
+            FOR UPDATE
+        `, [booking.event_id]);
+
+        if (eventResult.rows.length === 0) {
+            throw Object.assign(new Error("Event not found"), {
+                status: 404
+            });
+        }
+
+        const event = eventResult.rows[0];
+
+        // Check event date
+        if (new Date(event.date).getTime() <= Date.now()) {
+            throw Object.assign(new Error("Event date has already passed"), {
+                status: 400
+            });
+        }
+
+        // Update booking status
+        const result = await client.query(`
+            UPDATE bookings
+            SET status = 'cancelled',
+                updated_at = NOW()
+            WHERE id=$1
+            RETURNING *
+        `, [bookingId]);
+
+        // Return tickets to available seats
+        await client.query(`
+            UPDATE events
+            SET available_seats = available_seats + $1,
+                updated_at = NOW()
+            WHERE id=$2
+        `, [booking.tickets_booked, booking.event_id]);
+
+        await client.query("COMMIT");
+
+        return result;
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+
+    } finally {
+        client.release();
+    }
+};
+
+
 export const bookingService = {
     createBookingIntoDB,
-    getBookingsFromDB
+    getBookingsFromDB,
+    cancelBookingFromDB
 }

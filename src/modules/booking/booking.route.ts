@@ -8,4 +8,6 @@ const router = Router()
 router.post("/",auth(roles.organizer, roles.attendee), bookingController.createBooking)
 router.get("/",auth(roles.organizer, roles.attendee), bookingController.getBookings)
 
+router.patch("/:id/cancel",auth(roles.organizer, roles.attendee), bookingController.cancelBooking)
+
 export const bookingRoute = router

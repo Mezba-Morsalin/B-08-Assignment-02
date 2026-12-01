@@ -260,3 +260,29 @@ Method : POST | url : /api/v1/auth/login | Time : 1796071557673
 Method : POST | url : /api/v1/bookings | Time : 1796071576285
 
 Method : GET | url : /api/v1/bookings | Time : 1796071826526
+
+Method : GET | url : / | Time : 1796117441674
+
+Method : GET | url : /api/v1/events | Time : 1796117451187
+
+Method : GET | url : /favicon.ico | Time : 1796117451744
+
+Method : GET | url : /api/v1/bookings | Time : 1796117459625
+
+Method : POST | url : /api/v1/auth/login | Time : 1796120228534
+
+Method : PATCH | url : /api/v1/bookings/1/cancel | Time : 1796120300848
+
+Method : PATCH | url : /api/v1/bookings/4/cancel | Time : 1796120309681
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120339837
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120396449
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120505483
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120521416
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120607071
+
+Method : PATCH | url : /api/v1/bookings/3/cancel | Time : 1796120629109
