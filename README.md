@@ -4,14 +4,13 @@ EventHive is an event management and booking REST API built with Node.js, Expres
 
 ## Live Deployment
 
-- **Live API URL:** (https://event-hive-server-beta.vercel.app)
+- **Live API URL:** https://event-hive-server-beta.vercel.app
 
 ## Technologies Used
 
 - Node.js
 - Express.js
 - TypeScript
-- Express.js
 - PostgreSQL
 - JSON Web Token (JWT)
 - bcrypt
@@ -27,6 +26,7 @@ EventHive is an event management and booking REST API built with Node.js, Expres
 - Booking creation and retrieval
 - Booking cancellation
 - Organizer and attendee roles
+- Centralized error handling
 
 ## Installation & Setup
 
@@ -50,7 +50,7 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the root directory and add the following environment variables:
 
 ```env
 PORT=5000
@@ -65,15 +65,21 @@ JWT_REFRESH_SECRET=your_refresh_token_secret
 npm run dev
 ```
 
-Server URL:
+The server will run at:
 
 ```text
 http://localhost:5000
 ```
 
+### 6. Build the Project
+
+```bash
+npm run build
+```
+
 ## Environment Variables
 
-Create a `.env.example` file:
+Create a `.env.example` file in the root directory:
 
 ```env
 PORT=
@@ -91,41 +97,43 @@ JWT_REFRESH_SECRET=
 **Base URL:**
 
 ```text
-/api/v1
+https://event-hive-server-beta.vercel.app/api/v1
 ```
 
 ## 1. Authentication APIs
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/v1/auth/signup` | Public | Register a new user |
-| POST | `/api/v1/auth/login` | Public | Login user |
-| GET | `/api/v1/auth/users` | Not specified | Retrieve users |
-| POST | `/api/v1/auth/refresh-token` | Not specified | Generate a new access token |
+| POST | `/auth/signup` | Public | Register a new user |
+| POST | `/auth/login` | Public | Login user |
+| GET | `/auth/users` | Public | Retrieve users |
+| POST | `/auth/refresh-token` | Public | Generate a new access token using a refresh token |
 
 ## 2. Event APIs
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/v1/events` | Organizer | Create a new event |
-| GET | `/api/v1/events` | Public | Retrieve all events |
-| GET | `/api/v1/events/:id` | Public | Retrieve a single event |
-| PATCH | `/api/v1/events/:id` | Organizer | Update an event |
-| DELETE | `/api/v1/events/:id` | Organizer | Delete an event |
+| POST | `/events` | Organizer | Create a new event |
+| GET | `/events` | Public | Retrieve all events |
+| GET | `/events/:id` | Public | Retrieve a single event |
+| PATCH | `/events/:id` | Organizer | Update an event |
+| DELETE | `/events/:id` | Organizer | Delete an event |
 
 ## 3. Booking APIs
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/v1/bookings` | Organizer, Attendee | Create a booking |
-| GET | `/api/v1/bookings` | Organizer, Attendee | Retrieve bookings |
-| PATCH | `/api/v1/bookings/:id/cancel` | Organizer, Attendee | Cancel a booking |
+| POST | `/bookings` | Organizer, Attendee | Create a booking |
+| GET | `/bookings` | Organizer, Attendee | Retrieve bookings |
+| PATCH | `/bookings/:id/cancel` | Organizer, Attendee | Cancel a booking |
 
 ---
 
 ## Authentication
 
 Protected endpoints require a valid JWT access token in the request header.
+
+**Request Header:**
 
 ```http
 Authorization: Bearer YOUR_ACCESS_TOKEN
@@ -135,7 +143,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 | Role | Description |
 |---|---|
-| Organizer | Can manage events and access permitted booking operations |
+| Organizer | Can create, update, and delete events and access permitted booking operations |
 | Attendee | Can access permitted booking operations |
 
 ## Standard API Response Format
@@ -150,7 +158,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 }
 ```
 
-### Error Response
+### Validation Error Response
 
 ```json
 {
@@ -162,6 +170,15 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
       "message": "Name is required"
     }
   ]
+}
+```
+
+### General Error Response
+
+```json
+{
+  "success": false,
+  "message": "Error description"
 }
 ```
 
@@ -184,6 +201,6 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 **Mezba Morsalin**
 
-- GitHub: https://github.com/Mezba-Morsalin
-- LinkedIn: https://www.linkedin.com/in/mezba-morsalin/
-- Portfolio: https://mezba-portfolio.vercel.app
+- **GitHub:** https://github.com/Mezba-Morsalin
+- **LinkedIn:** https://www.linkedin.com/in/mezba-morsalin/
+- **Portfolio:** https://mezba-portfolio.vercel.app
