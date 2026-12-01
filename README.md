@@ -4,7 +4,7 @@ EventHive is an event management and booking REST API built with Node.js, Expres
 
 ## Live Deployment
 
-- **Live API URL:** (https://assignment-02-navy.vercel.app/)
+- **Live API URL:** (https://event-hive-server-beta.vercel.app)
 
 ## Technologies Used
 
